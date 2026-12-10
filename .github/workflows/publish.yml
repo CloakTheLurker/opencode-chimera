@@ -22,6 +22,11 @@ jobs:
           node-version: "22"
           cache: npm
           registry-url: "https://registry.npmjs.org"
+      # Trusted publishing's OIDC token exchange needs npm >= 11.5.1;
+      # Node 22's bundled npm (10.9.x) publishes unauthenticated and the
+      # registry answers 404 on the PUT (provenance signing still works,
+      # which makes the failure look like a publisher-config problem).
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

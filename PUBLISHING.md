@@ -34,6 +34,12 @@ So the first release goes by hand, once:
 
    Also enable "require 2FA / disallow tokens" on the package if npm offers
    it: from now on only the workflow can publish, which is the point.
+
+   The workflow installs `npm@latest` before publishing: trusted
+   publishing's OIDC token exchange needs npm >= 11.5.1, and Node 22's
+   bundled npm (10.9.x) instead PUTs unauthenticated and gets a 404 from
+   the registry — while provenance signing still succeeds, which makes it
+   look like a trusted-publisher misconfiguration. It is not one.
 5. Optionally land the tokenless flow with a throwaway patch: bump to
    `0.1.1`, tag `v0.1.1`, and watch the `publish` workflow. If it goes green
    unattended, publishing is set up.
