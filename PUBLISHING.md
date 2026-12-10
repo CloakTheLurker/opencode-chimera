@@ -8,6 +8,13 @@ changelog entry, and a tag.
 
 ## One-time setup
 
+Done on 2026-12-10: `0.1.0` published by hand, trusted publisher registered
+on npmjs.com, and `0.1.1` published by the workflow on tag `v0.1.1` with a
+provenance attestation (check: `npm view opencode-chimera@0.1.1
+dist.attestations`). The first tag attempt failed on the runner's bundled
+npm 10.9.9 (see below); the tag was moved to the fixed commit before
+re-pushing, since `0.1.1` had never reached the registry.
+
 Trusted publishing has to be registered against the package on npmjs.com,
 and a package must exist before its trusted publisher can be configured.
 So the first release goes by hand, once:
