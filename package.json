@@ -1,6 +1,6 @@
 {
   "name": "opencode-chimera",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "OpenCode plugin that gives an agent Chimera's MCP server as a working surface: a machine per session, one call per look, one call per experiment.",
   "license": "MIT",
