@@ -1,0 +1,56 @@
+{
+  "name": "opencode-chimera",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenCode plugin that gives an agent Chimera's MCP server as a working surface: a machine per session, one call per look, one call per experiment.",
+  "license": "MIT",
+  "author": "CloakTheLurker",
+  "homepage": "https://github.com/CloakTheLurker/opencode-chimera#readme",
+  "bugs": {
+    "url": "https://github.com/CloakTheLurker/opencode-chimera/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CloakTheLurker/opencode-chimera.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "chimera",
+    "tas",
+    "tool-assisted-speedrun",
+    "emulator",
+    "mcp"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "skills"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "smoke": "node test/live-smoke.ts",
+    "prepack": "npm run typecheck && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "effect": "4.1.0",
+    "typescript": "^5.9.3",
+    "@opencode/schema": "2.4.2"
+  }
+}
