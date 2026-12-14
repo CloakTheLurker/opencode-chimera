@@ -1,9 +1,16 @@
 name: test
 
 on:
+  # Documentation-only changes do not need the tests.
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
 
 permissions:
   contents: read
