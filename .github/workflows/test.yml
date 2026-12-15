@@ -1,16 +1,27 @@
 name: test
 
 on:
-  # Documentation-only changes do not need the tests.
+  # Documentation-only changes do not need the tests. The paths filter
+  # ignores Markdown, text files, docs and licence texts.
   push:
     branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+    paths:
+      - '**'
+      - '!**.md'
+      - '!**.txt'
+      - '!docs/**'
+      - '!LICENSE'
+      - '!COPYING'
+      - '!NOTICE'
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+    paths:
+      - '**'
+      - '!**.md'
+      - '!**.txt'
+      - '!docs/**'
+      - '!LICENSE'
+      - '!COPYING'
+      - '!NOTICE'
 
 permissions:
   contents: read
